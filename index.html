@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クリーニングCOCO厚別店｜衣類から布団まで</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2b2a28;
+    --sub: #6f6b66;
+    --line: #d9d4cc;
+    --paper: #fbfaf8;
+    --accent: #8a7b68;
+    --font-mincho: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-sans: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-break: strict;
+  }
+  .nb { white-space: nowrap; }
+  img { display: block; width: 100%; height: auto; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== FV ===== */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .fv__bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -2;
+  }
+  .fv__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0% 50%;
+  }
+  .fv::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: none;
+  }
+  .fv__brand {
+    position: absolute;
+    top: 48px;
+    left: 40px;
+    writing-mode: vertical-rl;
+    font-family: var(--font-mincho);
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    color: var(--sub);
+  }
+  .fv__copy {
+    grid-column: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    align-self: flex-start;
+    padding: 48px 0 48px 120px;
+    max-height: 100%;
+  }
+  .fv__title {
+    writing-mode: vertical-rl;
+    font-family: var(--font-mincho);
+    font-weight: 400;
+    font-size: clamp(30px, min(4.8vw, 7vh), 64px);
+    line-height: 2.1;
+    letter-spacing: 0.3em;
+  }
+  .fv__title span { display: block; }
+  .fv__side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-left: 56px;
+    padding: 130px 0 120px;
+  }
+  .fv__intro {
+    font-family: var(--font-mincho);
+    font-size: 14px;
+    line-height: 2.2;
+    max-width: 300px;
+    color: var(--ink);
+    text-align: left;
+  }
+  .fv__cta-wrap { align-self: flex-start; margin: 96px 0 0; }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-block;
+    padding: 16px 44px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mincho);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    position: relative;
+    overflow: hidden;
+    transition: color .5s ease, border-color .5s ease;
+    z-index: 0;
+    cursor: pointer;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .6s cubic-bezier(.22,.61,.36,1);
+    z-index: -1;
+  }
+  .btn:hover { color: var(--paper); }
+  .btn:hover::before { transform: scaleX(1); }
+  .btn--light { border-color: #fff; color: #fff; }
+  .btn--light::before { background: #fff; }
+  .btn--light:hover { color: var(--ink); }
+
+  /* ===== Sections ===== */
+  section { padding: 160px 0; }
+  .wrap { width: min(1080px, 100% - 80px); margin: 0 auto; }
+  .sec-label {
+    font-family: var(--font-mincho);
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .sec-title {
+    font-family: var(--font-mincho);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.8;
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+  }
+  .sec-text {
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--sub);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 96px;
+    align-items: center;
+  }
+  .row.reverse { grid-template-columns: 1fr 1.1fr; }
+  .row.reverse .row__img { order: 2; }
+  .row__img img { aspect-ratio: 4 / 5; }
+  .row__text { padding: 0 8px; }
+
+  .bg-soft { background: #f3f1ed; }
+
+  /* Strength */
+  .strength-list {
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .strength-list li {
+    list-style: none;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  /* Services */
+  .service-list { margin-top: 28px; }
+  .service-list li {
+    list-style: none;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mincho);
+    font-size: 15px;
+  }
+  .service-list li small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--sub);
+  }
+
+  /* Reviews */
+  .reviews { text-align: left; }
+  .reviews__head { margin-bottom: 72px; }
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 56px 80px;
+  }
+  .review {
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+  .review__stars {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+  }
+  .review__body {
+    font-family: var(--font-mincho);
+    font-size: 15px;
+    line-height: 2.1;
+  }
+
+  /* Proposal */
+  .proposal-note {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--sub);
+  }
+
+  /* Info & map */
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 56px; }
+  .info-table th, .info-table td {
+    text-align: left;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .info-table th {
+    width: 160px;
+    font-family: var(--font-mincho);
+    color: var(--sub);
+    letter-spacing: 0.15em;
+  }
+  .info-table a { border-bottom: 1px solid var(--line); transition: border-color .4s; }
+  .info-table a:hover { border-color: var(--ink); }
+  .map-frame {
+    width: 100%;
+    margin-bottom: 40px;
+    background: #ece9e3;
+  }
+  .map-frame iframe { width: 100%; height: 420px; display: block; }
+  .map-actions { text-align: left; }
+  .map-actions .btn { color: var(--ink); }
+
+  /* Footer */
+  footer {
+    padding: 72px 0 56px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-family: var(--font-mincho);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--sub);
+  }
+
+  /* Fade-in */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .fv {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      min-height: 100svh;
+    }
+    .fv::before {
+      background: linear-gradient(180deg, rgba(251,250,248,0.9) 0%, rgba(251,250,248,0.6) 60%, rgba(251,250,248,0.2) 100%);
+    }
+    .fv__bg { left: 0; }
+    .fv__brand { top: 32px; left: 20px; font-size: 11px; }
+    .fv__copy { padding: 110px 0 24px 56px; grid-column: 1; grid-row: 1; }
+    .fv__title { font-size: clamp(28px, 8vw, 40px); line-height: 2; letter-spacing: 0.25em; }
+    .fv__side {
+      grid-column: 1;
+      grid-row: 2;
+      padding: 0 28px 48px 56px;
+      gap: 32px;
+    }
+    .fv__intro { max-width: none; font-size: 13px; }
+    .fv__cta-wrap { align-self: flex-start; margin: 0; }
+
+    section { padding: 110px 0; }
+    .wrap { width: calc(100% - 48px); }
+    .row, .row.reverse { grid-template-columns: 1fr; gap: 48px; }
+    .row.reverse .row__img { order: 0; }
+    .row__img img { aspect-ratio: 4 / 3; }
+    .review-grid { grid-template-columns: 1fr; gap: 40px; }
+    .info-table th { width: 110px; }
+    .map-frame iframe { height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- FV -->
+  <div class="fv">
+    <div class="fv__bg">
+      <img src="images/fv.jpg" alt="クリーニングCOCO厚別店のイメージ">
+    </div>
+    <div class="fv__brand">クリーニングCOCO　厚別店　札幌市厚別区</div>
+
+    <div class="fv__copy">
+      <h1 class="fv__title">
+        <span class="nb">衣類から布団まで、</span>
+        <span class="nb">暮らしに寄り添う</span>
+        <span class="nb">清潔な仕上がりを。</span>
+      </h1>
+    </div>
+
+    <div class="fv__side">
+      <p class="fv__intro">
+        <span class="nb">厚別中央の地域に根ざした</span><span class="nb">クリーニング店です。</span><br>
+        <span class="nb">1点からの集配・宅配にも対応し、</span><br>
+        <span class="nb">ご来店やご自宅受け取りを、</span><br>
+        <span class="nb">暮らしのリズムに合わせて</span><span class="nb">お選びいただけます。</span>
+      </p>
+      <div class="fv__cta-wrap">
+        <a href="#info" class="btn">店舗情報を見る</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Strength -->
+  <section>
+    <div class="wrap row">
+      <div class="row__img reveal">
+        <img src="images/section01.jpg" alt="丁寧に仕上げられた衣類のイメージ" style="object-fit:cover;aspect-ratio:4/3;height:auto;">
+      </div>
+      <div class="row__text reveal">
+        <p class="sec-label">STRENGTH</p>
+        <h2 class="sec-title"><span class="nb">自分の都合に合わせて、</span><br><span class="nb">選べるアクセス。</span></h2>
+        <p class="sec-text">
+          <span class="nb">1点からの集配・宅配に対応しています。</span><br>
+          <span class="nb">来店でも、ご自宅での受け取りでも、</span><br>
+          <span class="nb">ライフスタイルに合わせて</span><span class="nb">自由にお選びいただけます。</span>
+        </p>
+        <ul class="strength-list">
+          <li>1点からの集配・宅配対応</li>
+          <li>受け取り日の指定が可能</li>
+          <li>来店・自宅受取からお選びいただけます</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="bg-soft">
+    <div class="wrap row reverse">
+      <div class="row__img reveal">
+        <img src="images/section02.jpg" alt="店内の雰囲気のイメージ">
+      </div>
+      <div class="row__text reveal">
+        <p class="sec-label">STORY</p>
+        <h2 class="sec-title"><span class="nb">受け継がれる理念と、</span><br><span class="nb">地域への想い。</span></h2>
+        <p class="sec-text">
+          <span class="nb">1956年、3代目の働く場をつくる目的で創業しました。</span><br>
+          <span class="nb">その理念を受け継ぎながら、</span><br>
+          <span class="nb">地域に密着した</span><span class="nb">クリーニングサービスを届けています。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section>
+    <div class="wrap row">
+      <div class="row__img reveal">
+        <img src="images/section03.jpg" alt="布団やお洗濯物のイメージ">
+      </div>
+      <div class="row__text reveal">
+        <p class="sec-label">SERVICE</p>
+        <h2 class="sec-title"><span class="nb">暮らしのものを、</span><br><span class="nb">まとめてお任せ。</span></h2>
+        <ul class="service-list">
+          <li>衣類から布団まで<small>幅広いアイテムに対応した広範囲クリーニング</small></li>
+          <li>洗濯代行・宅配・集配<small>集配は無料でご利用いただけます</small></li>
+          <li>お支払い方法<small>クレジットカード・電子マネーがご利用いただけます</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="bg-soft reviews">
+    <div class="wrap">
+      <div class="reviews__head reveal">
+        <p class="sec-label">VOICE</p>
+        <h2 class="sec-title">お客様の声</h2>
+      </div>
+      <div class="review-grid">
+        <div class="review reveal">
+          <p class="review__stars">★★★★☆</p>
+          <p class="review__body">集荷の連絡をすると来てくれました。親切で対応も良く、助かりました。</p>
+        </div>
+        <div class="review reveal">
+          <p class="review__stars">★★★★☆</p>
+          <p class="review__body">丁寧な接客です。受け取り日を指定できるのは助かります。無理に取りに行くことなく、自分の都合で行けるので安心です。</p>
+        </div>
+        <div class="review reveal">
+          <p class="review__stars">★★★★★</p>
+          <p class="review__body">店員さんがとても感じが良いです。いつも利用しています。</p>
+        </div>
+        <div class="review reveal">
+          <p class="review__stars">★★★★★</p>
+          <p class="review__body">嫌な思いをしたことがありません。丁寧な対応で、いつも布団クリーニングをお願いしています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proposal: 24h locker -->
+  <section>
+    <div class="wrap row reverse">
+      <div class="row__text reveal">
+        <p class="sec-label">PROPOSAL</p>
+        <h2 class="sec-title">有ればいいなと思うサービス</h2>
+        <p class="sec-text">
+          <strong style="font-weight:400;color:var(--ink);">24時間受取ロッカー</strong><br>
+          <span class="nb">お仕事帰りや夜間でも、</span><br>
+          <span class="nb">ご都合の良い時間にお受け取りいただけたら、</span><br>
+          <span class="nb">さらに使いやすくなると考えています。</span>
+        </p>
+        <p class="proposal-note">※店舗からのご案内ではなく、ご利用者様の声を想定した提案です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info & Map -->
+  <section id="info" class="bg-soft">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="sec-label">INFORMATION</p>
+        <h2 class="sec-title">店舗情報</h2>
+      </div>
+      <table class="info-table reveal">
+        <tr><th>店舗名</th><td>クリーニングCOCO 厚別店</td></tr>
+        <tr><th>会社名</th><td>有限会社クリーニングCOCO</td></tr>
+        <tr><th>住所</th><td>北海道札幌市厚別区厚別中央4条3丁目7-12</td></tr>
+        <tr><th>電話番号</th><td><a href="tel:0118929029">(011) 892-9029</a></td></tr>
+        <tr><th>定休日</th><td>年中無休</td></tr>
+        <tr><th>公式サイト</th><td><a href="https://www.cleaningcoco.jp/" target="_blank" rel="noopener">https://www.cleaningcoco.jp/</a></td></tr>
+        <tr><th>お問い合わせ</th><td><a href="https://www.cleaningcoco.jp/contact/index.php" target="_blank" rel="noopener">お問い合わせフォーム</a></td></tr>
+      </table>
+
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5832.149679952286!2d141.4587828351788!3d43.03985682814633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b2b7d50547807%3A0x33c7701c211d7f6!2z44Kv44Oq44O844OL44Oz44KwQ09DT-WOmuWIpeW6lw!5e0!3m2!1sja!2sjp!4v1795832960198!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="map-actions reveal">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0COCO%20%E5%8E%9A%E5%88%A5%E5%BA%97" target="_blank" rel="noopener">地図を開く</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; クリーニングCOCO 厚別店
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
